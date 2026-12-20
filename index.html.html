@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operação Beleza — Realinhamento, Mega Hair e Mechas em BH</title>
+<meta name="description" content="Operação Beleza: especialistas em transformação capilar em Belo Horizonte. Realinhamento, Mega Hair e Mechas nas unidades Sagrada Família e Mangabeiras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF9F8; --white:#FFFFFF; --blush:#E8C5C2; --rose:#C98E8B; --gold:#B89668; --ink:#2D2625;
+  --muted:#6B5E5C; --line:rgba(45,38,37,.12);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);padding-bottom:env(safe-area-inset-bottom,0)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,6vw,2.5rem);margin-bottom:12px}
+.lead{color:var(--muted);max-width:52ch}
+.head{margin-bottom:36px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);font:500 .95rem var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s;text-align:center}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:#463b39}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--blush);border-color:var(--blush)}
+.btn-gold{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.btn-gold:hover{background:var(--rose);border-color:var(--rose)}
+
+/* topo */
+header.top{position:absolute;inset:0 0 auto 0;z-index:2;padding:calc(18px + env(safe-area-inset-top,0px)) 0 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font:600 1.05rem var(--serif);text-decoration:none;letter-spacing:.01em}
+header.top nav{display:none;gap:28px;font-size:.9rem}
+header.top nav a{text-decoration:none;color:var(--muted)}
+header.top nav a:hover{color:var(--ink)}
+
+.hero{position:relative;overflow:hidden;padding:128px 0 80px;background:linear-gradient(180deg,var(--white) 0%,var(--bg) 100%)}
+.hero .strand{position:absolute;right:-90px;top:40px;width:420px;max-width:none;opacity:.9;pointer-events:none}
+.hero h1{font-size:clamp(3.1rem,15vw,6.4rem);line-height:.98;max-width:9ch;position:relative}
+.hero h1 em{display:block;font-style:italic;color:var(--rose)}
+.hero p{margin:24px 0 32px;max-width:34ch;font-size:1.1rem;color:var(--muted);position:relative}
+.hero .rule{width:56px;height:1px;background:var(--gold);margin-bottom:24px}
+.actions{display:flex;flex-direction:column;gap:12px;position:relative}
+
+/* serviços */
+#servicos{background:var(--white)}
+.cards{display:grid;gap:18px}
+.card{background:var(--bg);border-radius:6px;padding:30px 26px 28px;border-top:3px solid var(--blush);display:flex;flex-direction:column;gap:14px}
+.card:nth-child(2){border-top-color:var(--gold)}
+.card:nth-child(3){border-top-color:var(--rose)}
+.card h3{font-size:1.6rem}
+.card p{color:var(--muted);flex:1}
+.card .btn{width:100%}
+
+/* unidades */
+.units{display:grid;gap:18px}
+.unit{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:30px 26px;display:flex;flex-direction:column;gap:18px}
+.unit h3{font-size:1.65rem}
+.unit dl{display:grid;gap:14px}
+.unit dt{font:500 .8rem var(--sans);color:var(--gold);margin-bottom:2px}
+.unit dd{color:var(--ink)}
+.unit dd a{text-underline-offset:3px}
+.fill{background:var(--blush);padding:1px 6px;border-radius:3px}
+.unit .btns{display:grid;gap:10px;margin-top:auto}
+
+/* faq */
+#faq{background:var(--white)}
+.faq{max-width:720px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font:500 1.2rem var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 1.6rem var(--sans);color:var(--gold);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--muted);max-width:60ch}
+
+/* rodapé */
+footer{padding:48px 0 calc(40px + env(safe-area-inset-bottom,0px));text-align:center;border-top:1px solid var(--line)}
+footer .logo{display:block;font-size:1.3rem;margin-bottom:16px}
+footer .links{display:flex;flex-direction:column;gap:6px;margin-bottom:22px}
+footer .links a{color:var(--muted);text-decoration:none}
+footer .links a:hover{color:var(--ink)}
+footer small{display:block;color:var(--muted);font-size:.78rem}
+
+/* janela de escolha */
+dialog{border:0;border-radius:14px 14px 0 0;padding:28px 22px calc(26px + env(safe-area-inset-bottom,0px));width:min(480px,100%);max-width:100%;margin:auto auto 0;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:rgba(45,38,37,.5)}
+dialog h3{font-size:1.5rem;margin-bottom:6px}
+dialog p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+dialog .opts{display:grid;gap:10px}
+dialog .close{margin-top:12px;width:100%;background:none;border:0;color:var(--muted);font:500 .9rem var(--sans);min-height:44px;cursor:pointer}
+
+/* atendimento e agenda */
+#agenda{background:rgba(232,197,194,.25)}
+.agenda{display:grid;gap:18px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:30px 26px}
+.panel h3{font-size:1.5rem;margin-bottom:4px}
+.panel .sub{color:var(--muted);font-size:.92rem;margin-bottom:22px}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.hours li:last-child{border-bottom:1px solid var(--line)}
+.hours strong{font:500 1.1rem var(--serif);display:block}
+.hours span.d{color:var(--muted);font-size:.92rem}
+.tag{flex:none;font:500 .8rem var(--sans);padding:4px 12px;border-radius:999px;background:rgba(45,38,37,.07);color:var(--muted)}
+.notice{margin-top:22px;padding:4px 0 4px 16px;border-left:2px solid var(--gold);color:var(--ink);font-size:.95rem}
+.field{display:grid;gap:6px;margin-bottom:16px;border:0;padding:0;min-width:0}
+.field label,.field legend{font:500 .88rem var(--sans);color:var(--ink);padding:0}
+.field select,.field input[type=date]{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:400 1rem var(--sans)}
+.field select:focus,.field input[type=date]:focus{border-color:var(--gold)}
+.field input[aria-invalid=true]{border-color:var(--rose)}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font:400 1rem var(--sans);transition:background .2s,border-color .2s}
+.pills input:checked+label{background:var(--blush);border-color:var(--rose);font-weight:500}
+.pills input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+.erro{color:#9A5552;font-size:.9rem;min-height:1.4em;margin:-6px 0 10px}
+.agenda form .btn{width:100%}
+.copiado{margin-top:12px;color:var(--muted);font-size:.88rem;min-height:1.3em}
+
+@media (min-width:760px){
+  section{padding:104px 0}
+  .agenda{grid-template-columns:1fr 1.15fr;align-items:start}
+  header.top nav{display:flex}
+  .hero{padding:190px 0 130px}
+  .hero .strand{right:0;top:20px;width:640px}
+  .actions{flex-direction:row}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .units{grid-template-columns:1fr 1fr}
+  .unit .btns{grid-template-columns:1fr 1fr}
+  footer .links{flex-direction:row;justify-content:center;gap:32px}
+  dialog{border-radius:14px;margin:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo">Operação Beleza</a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#unidades">Unidades</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="strand" viewBox="0 0 420 520" fill="none" aria-hidden="true">
+      <path d="M330 0C230 90 400 170 290 260S170 400 250 520" stroke="#B89668" stroke-width="1" opacity=".7"/>
+      <path d="M360 0C260 100 430 180 320 270S200 410 280 520" stroke="#E8C5C2" stroke-width="1.5"/>
+      <path d="M300 0C200 80 370 160 260 250S140 390 220 520" stroke="#E8C5C2" stroke-width="1" opacity=".8"/>
+      <path d="M390 0C290 110 460 190 350 280S230 420 310 520" stroke="#C98E8B" stroke-width="1" opacity=".5"/>
+    </svg>
+    <div class="wrap">
+      <div class="rule"></div>
+      <h1>Operação <em>Beleza</em></h1>
+      <p>Especialistas em transformação capilar — Realinhamento, Mega Hair e Mechas em BH</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="https://marqueai.app/" target="_blank" rel="noopener">Agendar no Sagrada Família</a>
+        <a class="btn btn-line" href="https://wa.me/message/XWJYX4CFOBVM1" target="_blank" rel="noopener">Agendar no Mangabeiras</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <h2>Nossos serviços</h2>
+        <p class="lead">Cada cabelo começa com uma avaliação. Depois, o resultado é pensado para o seu.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Realinhamento Capilar</h3>
+          <p>Alinhamento natural, brilho e praticidade no dia a dia.</p>
+          <button class="btn btn-dark" data-servico="Realinhamento Capilar">Quero avaliar meu cabelo</button>
+        </article>
+        <article class="card">
+          <h3>Mega Hair</h3>
+          <p>Alongamento e volume com acabamento natural e avaliação personalizada.</p>
+          <button class="btn btn-dark" data-servico="Mega Hair">Quero avaliar meu cabelo</button>
+        </article>
+        <article class="card">
+          <h3>Mechas</h3>
+          <p>Iluminação sob medida, preservando a saúde dos fios.</p>
+          <button class="btn btn-dark" data-servico="Mechas">Quero avaliar meu cabelo</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIDADES -->
+  <section id="unidades">
+    <div class="wrap">
+      <div class="head">
+        <h2>Escolha sua unidade</h2>
+        <p class="lead">Duas casas em Belo Horizonte, com o mesmo cuidado em cada atendimento.</p>
+      </div>
+      <div class="units">
+        <article class="unit">
+          <h3>Sagrada Família</h3>
+          <dl>
+            <div><dt>Endereço</dt><dd>Rua Pitangui, 1843 — Sagrada Família, Belo Horizonte/MG</dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://instagram.com/operacaobeleza_sagradafamilia" target="_blank" rel="noopener">@operacaobeleza_sagradafamilia</a></dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-dark" href="https://marqueai.app/" target="_blank" rel="noopener">Agendar horário</a>
+            <a class="btn btn-line" data-wa="sagrada" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </article>
+        <article class="unit">
+          <h3>Mangabeiras</h3>
+          <dl>
+            <div><dt>Endereço</dt>
+              <dd>
+                <!-- PREENCHER: rua e número da unidade Mangabeiras -->
+                <span class="fill" id="endereco-mangabeiras">Rua e número a confirmar</span> — Mangabeiras, Belo Horizonte/MG
+              </dd>
+            </div>
+            <div><dt>Instagram</dt><dd><a href="https://instagram.com/operacaobeleza_mangabeiras" target="_blank" rel="noopener">@operacaobeleza_mangabeiras</a></dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-dark" href="https://wa.me/message/XWJYX4CFOBVM1" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATENDIMENTO E AGENDA -->
+  <section id="agenda">
+    <div class="wrap">
+      <div class="head">
+        <h2>Atendimento e agenda</h2>
+        <p class="lead">Atendemos com hora marcada. Peça seu horário em poucos toques.</p>
+      </div>
+      <div class="agenda">
+        <div class="panel">
+          <h3>Funcionamento</h3>
+          <p class="sub">Vale para as unidades Sagrada Família e Mangabeiras.</p>
+          <ul class="hours">
+            <li>
+              <div><strong>Segunda a Sábado</strong><span class="d">Atendimento somente com hora marcada</span></div>
+            </li>
+            <li>
+              <div><strong>Domingo</strong></div>
+              <span class="tag">Fechado</span>
+            </li>
+          </ul>
+          <p class="notice">Para garantir atendimento individualizado em Realinhamento, Mega Hair e Mechas, reserve seu horário com antecedência.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Solicitar horário</h3>
+          <p class="sub">Você conclui a conversa pelo WhatsApp da unidade.</p>
+          <form id="form-agenda" novalidate>
+            <div class="field">
+              <label for="f-unidade">Unidade</label>
+              <select id="f-unidade" required>
+                <option value="">Selecione</option>
+                <option>Sagrada Família</option>
+                <option>Mangabeiras</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-servico">Serviço</label>
+              <select id="f-servico" required>
+                <option value="">Selecione</option>
+                <option>Avaliação gratuita</option>
+                <option>Realinhamento Capilar</option>
+                <option>Mega Hair</option>
+                <option>Mechas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-data">Data</label>
+              <input type="date" id="f-data" required>
+            </div>
+            <p class="erro" id="erro-data" role="alert"></p>
+            <fieldset class="field">
+              <legend>Período preferido</legend>
+              <div class="pills">
+                <input type="radio" name="periodo" id="p-manha" value="Manhã"><label for="p-manha">Manhã</label>
+                <input type="radio" name="periodo" id="p-tarde" value="Tarde"><label for="p-tarde">Tarde</label>
+              </div>
+            </fieldset>
+            <p class="erro" id="erro-geral" role="alert"></p>
+            <button class="btn btn-dark" type="submit">Solicitar horário marcado</button>
+            <p class="copiado" id="aviso-copia" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head"><h2>Dúvidas frequentes</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Como funciona a avaliação capilar?</summary>
+          <p>Analisamos o estado dos seus fios, o histórico de químicas e o resultado que você deseja. Com isso, indicamos o serviço mais adequado, o valor e o tempo necessário, antes de qualquer procedimento.</p>
+        </details>
+        <details>
+          <summary>Como é a manutenção do Mega Hair?</summary>
+          <p>A manutenção é feita periodicamente para reposicionar o alongamento conforme o crescimento natural do cabelo. Na avaliação, definimos o intervalo ideal e os cuidados para o seu caso.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo dura o Realinhamento?</summary>
+          <p>A durabilidade varia com o tipo de fio, a rotina de cuidados e os produtos usados em casa. Na avaliação, explicamos o que esperar e como prolongar o resultado.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Operação Beleza</span>
+    <div class="links">
+      <a href="https://instagram.com/operacaobeleza_sagradafamilia" target="_blank" rel="noopener">@operacaobeleza_sagradafamilia</a>
+      <a href="https://instagram.com/operacaobeleza_mangabeiras" target="_blank" rel="noopener">@operacaobeleza_mangabeiras</a>
+    </div>
+    <small>Prévia demonstrativa desenvolvida por @gabwqz</small>
+  </div>
+</footer>
+
+<!-- Escolha de unidade ao pedir avaliação -->
+<dialog id="escolha" aria-labelledby="escolha-titulo">
+  <h3 id="escolha-titulo">Avaliação de <span id="servico-nome"></span></h3>
+  <p>Em qual unidade você prefere ser atendida?</p>
+  <div class="opts">
+    <a class="btn btn-dark" id="opt-sagrada" href="#" target="_blank" rel="noopener">WhatsApp Sagrada Família</a>
+    <a class="btn btn-line" id="opt-manga" href="#" target="_blank" rel="noopener">WhatsApp Mangabeiras</a>
+    <a class="btn btn-gold" href="https://marqueai.app/" target="_blank" rel="noopener">Agendar online no Sagrada Família</a>
+  </div>
+  <button class="close" type="button">Fechar</button>
+</dialog>
+
+<script>
+/* ====== CONFIGURAÇÃO — troque aqui ====== */
+const WHATSAPP_SAGRADA = "5531900000000"; // DDI + DDD + número, só dígitos
+const WHATSAPP_MANGABEIRAS = "https://wa.me/message/XWJYX4CFOBVM1"; // link direto da unidade
+/* ======================================== */
+
+const msg = s => `Olá! Vim pelo site da Operação Beleza e quero avaliar meu cabelo para ${s}.`;
+const waSagrada = s => `https://wa.me/${WHATSAPP_SAGRADA}` + (s ? `?text=${encodeURIComponent(msg(s))}` : "");
+
+document.querySelector('[data-wa="sagrada"]').href = waSagrada();
+
+const dlg = document.getElementById('escolha');
+document.querySelectorAll('[data-servico]').forEach(b => b.addEventListener('click', () => {
+  const s = b.dataset.servico;
+  document.getElementById('servico-nome').textContent = s;
+  document.getElementById('opt-sagrada').href = waSagrada(s);
+  document.getElementById('opt-manga').href = WHATSAPP_MANGABEIRAS;
+  dlg.showModal();
+}));
+dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.querySelectorAll('a').forEach(a => a.addEventListener('click', () => dlg.close()));
+
+/* ====== Solicitação de horário ====== */
+const form = document.getElementById('form-agenda');
+const fData = document.getElementById('f-data');
+const erroData = document.getElementById('erro-data');
+const erroGeral = document.getElementById('erro-geral');
+const avisoCopia = document.getElementById('aviso-copia');
+
+// data mínima: hoje (horário local)
+const hoje = new Date();
+fData.min = `${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+
+const ehDomingo = v => { const [y,m,d] = v.split('-').map(Number); return new Date(y, m-1, d).getDay() === 0; };
+const formataData = v => v.split('-').reverse().join('/');
+
+function validaData(){
+  const dom = fData.value && ehDomingo(fData.value);
+  erroData.textContent = dom ? 'Aos domingos estamos fechados. Escolha uma data de segunda a sábado.' : '';
+  fData.setAttribute('aria-invalid', dom ? 'true' : 'false');
+  return !dom;
+}
+fData.addEventListener('input', validaData);
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  avisoCopia.textContent = '';
+  const unidade = document.getElementById('f-unidade').value;
+  const servico = document.getElementById('f-servico').value;
+  const periodo = (form.querySelector('input[name=periodo]:checked') || {}).value;
+
+  if (!unidade || !servico || !fData.value || !periodo){
+    erroGeral.textContent = 'Preencha unidade, serviço, data e período para continuar.';
+    return;
+  }
+  erroGeral.textContent = '';
+  if (!validaData()) { fData.focus(); return; }
+
+  const texto = `Olá! Gostaria de verificar disponibilidade com hora marcada na unidade ${unidade} para ${servico} no dia ${formataData(fData.value)}, período da ${periodo}.`;
+
+  if (unidade === 'Sagrada Família'){
+    window.open(`https://wa.me/${WHATSAPP_SAGRADA}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  } else {
+    // o link direto do Mangabeiras não aceita texto pronto: copiamos a mensagem para colar na conversa
+    try { await navigator.clipboard.writeText(texto); avisoCopia.textContent = 'Mensagem copiada. Cole na conversa do WhatsApp para enviar.'; }
+    catch { avisoCopia.textContent = 'Envie na conversa: ' + texto; }
+    window.open(WHATSAPP_MANGABEIRAS, '_blank', 'noopener');
+  }
+});
+</script>
+</body>
+</html>
